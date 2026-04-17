@@ -1,0 +1,71 @@
+services:
+  ldap:
+    image: osixia/openldap:1.5.0
+    container_name: esg_ldap
+    restart: unless-stopped
+    hostname: ldap.suaempresa.local
+    environment:
+      LDAP_ORGANISATION: "ESG Platform"
+      LDAP_DOMAIN: "suaempresa.local"
+      LDAP_BASE_DN: "dc=suaempresa,dc=local"
+      LDAP_ADMIN_PASSWORD: "${LDAP_ADMIN_PASSWORD:-change_me_ldap_admin_password}"
+      LDAP_CONFIG_PASSWORD: "${LDAP_CONFIG_PASSWORD:-change_me_ldap_config_password}"
+      LDAP_READONLY_USER: "false"
+      LDAP_TLS: "true"
+      LDAP_TLS_ENFORCE: "false"
+      LDAP_TLS_CRT_FILENAME: "ldap.crt"
+      LDAP_TLS_KEY_FILENAME: "ldap.key"
+      LDAP_TLS_CA_CRT_FILENAME: "ca.crt"
+    ports:
+      - "389:389"
+      - "636:636"
+    volumes:
+      - ldap_data:/var/lib/ldap
+      - ldap_config:/etc/ldap/slapd.d
+      - ${LDAP_CERTS_PATH:-../projeto_esg_python/certs}:/container/service/slapd/assets/certs
+
+  phpldapadmin:
+    image: osixia/phpldapadmin:0.9.0
+    container_name: esg_phpldapadmin
+    restart: unless-stopped
+    environment:
+      PHPLDAPADMIN_LDAP_HOSTS: "ldap"
+      PHPLDAPADMIN_HTTPS: "false"
+    ports:
+      - "8080:80"
+    depends_on:
+      - ldap
+
+  kdc:
+    build:
+      context: ./kerberos/kdc
+    container_name: esg_kdc
+    restart: unless-stopped
+    environment:
+      KRB5_REALM: "SUAEMPRESA.LOCAL"
+      KRB5_MASTER_PASSWORD: "${KRB5_MASTER_PASSWORD:-change_me_krb5_master_password}"
+      KRB5_ADMIN_PASSWORD: "${KRB5_ADMIN_PASSWORD:-change_me_krb5_admin_password}"
+      KRB5_USER_ADMIN_PASSWORD: "${KRB5_USER_ADMIN_PASSWORD:-change_me_krb5_user_admin_password}"
+      KRB5_USER_AUDITOR_PASSWORD: "${KRB5_USER_AUDITOR_PASSWORD:-change_me_krb5_user_auditor_password}"
+      KRB5_USER_GESTOR_PASSWORD: "${KRB5_USER_GESTOR_PASSWORD:-change_me_krb5_user_gestor_password}"
+    ports:
+      - "88:88/tcp"
+      - "88:88/udp"
+      - "749:749/tcp"
+      - "464:464/tcp"
+      - "464:464/udp"
+    volumes:
+      - kdc_data:/var/lib/krb5kdc
+
+  kerberos_client:
+    build:
+      context: ./kerberos/client
+    container_name: esg_kerberos_client
+    restart: unless-stopped
+    depends_on:
+      - kdc
+
+volumes:
+  ldap_data:
+  ldap_config:
+  kdc_data:

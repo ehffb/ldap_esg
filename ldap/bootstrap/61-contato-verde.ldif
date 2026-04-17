@@ -1,0 +1,8 @@
+dn: uid=contato_verde,ou=People,dc=suaempresa,dc=local
+objectClass: inetOrgPerson
+objectClass: top
+cn: Fornecedor Verde Brasil
+sn: Brasil
+uid: contato_verde
+mail: contato@fornecedor.example
+userPassword: change_me_ldap_user_password

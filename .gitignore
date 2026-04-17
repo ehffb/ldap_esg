@@ -1,0 +1,28 @@
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Docker and runtime artifacts
+*.log
+*.tmp
+*.pid
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Local certificates and private keys
+certs/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Generated bootstrap data (can contain local users)
+ldap/bootstrap/60-sync-mysql.ldif

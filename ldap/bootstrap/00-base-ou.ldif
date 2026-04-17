@@ -1,0 +1,3 @@
+dn: ou=People,dc=suaempresa,dc=local
+objectClass: organizationalUnit
+ou: People

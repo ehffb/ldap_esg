@@ -1,0 +1,42 @@
+dn: ou=People,dc=suaempresa,dc=local
+objectClass: organizationalUnit
+ou: People
+
+dn: uid=admin.edenred,ou=People,dc=suaempresa,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Admin Exemplo
+sn: Exemplo
+uid: admin.edenred
+uidNumber: 10001
+gidNumber: 5000
+homeDirectory: /home/admin.edenred
+mail: admin@example.com
+userPassword: change_me_ldap_user_password
+
+dn: uid=auditor.edenred,ou=People,dc=suaempresa,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Auditor Exemplo
+sn: Exemplo
+uid: auditor.edenred
+uidNumber: 10002
+gidNumber: 5000
+homeDirectory: /home/auditor.edenred
+mail: auditor@example.com
+userPassword: change_me_ldap_user_password
+
+dn: uid=gestor.edenred,ou=People,dc=suaempresa,dc=local
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: top
+cn: Gestor Exemplo
+sn: Exemplo
+uid: gestor.edenred
+uidNumber: 10003
+gidNumber: 5000
+homeDirectory: /home/gestor.edenred
+mail: gestor@example.com
+userPassword: change_me_ldap_user_password
